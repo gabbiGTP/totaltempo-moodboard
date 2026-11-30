@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}</style>
+<title>400 Touches Treatment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap">
+<style>
+/* Film treatment for "400 Touches". Single committed dark, cinematic look in the Total Tempo palette.
+   Layout: 3D hero of chasing light cones, a four-line statement, a graded film strip, the three rules,
+   the film scene by scene in 16:9 frames, look and sound, and a full-bleed end card. */
+:root {
+  color-scheme: dark;
+  --ink: #0a0e13;
+  --navy: #161d27;
+  --card: #121922;
+  --line: rgba(255,255,255,.10);
+  --fg: #ffffff;
+  --soft: #c9d0d9;
+  --muted: #7f8a98;
+  --lime: #9aeb2c;
+  --red: #ff2d2d;
+  --green: #25ff5c;
+  --display: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { background: var(--ink); color: var(--fg); font: 400 16px/1.6 var(--display); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; font-weight: 900; font-stretch: 75%; line-height: .86; text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.slate { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.slate b { color: var(--fg); font-weight: 500; }
+.lime { color: var(--lime); }
+
+/* film grain over everything */
+.grain { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* graded photo */
+.graded { position: relative; overflow: hidden; background: #05070a; }
+.graded > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.14) saturate(.82) brightness(.86); }
+.graded::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%), linear-gradient(180deg, rgba(10,14,19,0) 55%, rgba(10,14,19,.78)); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: clamp(560px, 92vh, 920px); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); overflow: hidden;
+  background: #05070a url("r/macro_cone_red.jpg") center / cover no-repeat; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,14,19,.55) 0%, rgba(10,14,19,0) 22%, rgba(10,14,19,0) 52%, var(--ink) 100%); }
+.hero .top, .hero .bottom { position: absolute; left: 0; right: 0; z-index: 2; }
+.hero .top { top: 0; padding-top: calc(env(safe-area-inset-top, 0px) + 22px); }
+.hero .top .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hero .bottom { bottom: 0; padding-bottom: 44px; }
+.hero h1 { font-size: clamp(76px, 16vw, 236px); }
+.hero h1 .dot { color: var(--lime); }
+.hero .tag { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+.hero .tag p { font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; max-width: 34ch; line-height: 1.3; }
+.hero .tag p small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; color: var(--soft); }
+
+section { padding-block: clamp(72px, 10vw, 140px); }
+.label { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+.label span:first-child { font: 500 12px var(--mono); color: var(--lime); }
+.label span:last-child { font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- statement ---------- */
+.statement { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.statement ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.statement li { font-weight: 800; font-stretch: 80%; font-size: clamp(34px, 5.2vw, 76px); line-height: .98; letter-spacing: -.015em; color: #5d6875; }
+.statement li.on { color: var(--fg); }
+.statement li em { font-style: normal; color: var(--lime); }
+.statement aside { color: var(--soft); font-size: 15px; line-height: 1.6; border-left: 1px solid var(--line); padding-left: 20px; }
+.statement aside b { display: block; color: var(--fg); font-weight: 700; margin-bottom: 6px; }
+
+/* ---------- strip ---------- */
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 34%); gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+.strip figure { margin: 0; scroll-snap-align: start; }
+.strip .graded { aspect-ratio: 16 / 9; }
+.strip figcaption { display: flex; justify-content: space-between; margin-top: 8px; font: 500 11px var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- rules ---------- */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.rule { position: relative; aspect-ratio: 3 / 4.2; overflow: hidden; background: var(--card); }
+.rule .graded { position: absolute; inset: 0; }
+.rule .copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 28px; }
+.rule .n { font: 500 12px var(--mono); color: var(--lime); }
+.rule h3 { font-size: clamp(56px, 6.4vw, 96px); margin-top: 10px; }
+.rule p { margin-top: 12px; color: var(--soft); font-size: 15px; max-width: 32ch; }
+.cone-flip img.g { animation: rg 1s steps(1, end) infinite; }
+@keyframes rg { 0% { opacity: 1; } 50% { opacity: 0; } }
+.cone-flip .halo { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; animation: halo 1s steps(1, end) infinite; }
+@keyframes halo { 0% { background: radial-gradient(40% 18% at 50% 40%, rgba(37,255,92,.45), transparent 70%); } 50% { background: radial-gradient(40% 18% at 50% 40%, rgba(255,45,45,.5), transparent 70%); } }
+.flip img { opacity: 0; animation: flip 1.05s steps(1, end) infinite; }
+.flip img:nth-of-type(1) { opacity: 1; }
+.flip img:nth-of-type(2) { animation-delay: .35s; }
+.flip img:nth-of-type(3) { animation-delay: .7s; }
+@keyframes flip { 0% { opacity: 1; } 33.34% { opacity: 0; } }
+.clear { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: radial-gradient(90% 70% at 50% 35%, #1b2633, #07090c); }
+.clear .big { font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: clamp(44px, 5.4vw, 84px); line-height: .88; margin-top: -30%; }
+.clear .big i { font-style: normal; color: var(--lime); }
+
+/* ---------- film ---------- */
+.film { display: grid; gap: clamp(48px, 7vw, 96px); }
+.shot { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.shot:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.shot:nth-child(even) .frame { order: 2; }
+.frame { position: relative; aspect-ratio: 16 / 9; }
+.frame .graded { position: absolute; inset: 0; }
+.frame .ost { position: absolute; left: 6%; bottom: 9%; z-index: 3; font-weight: 900; font-stretch: 75%; text-transform: uppercase; line-height: .86; font-size: clamp(30px, 4.4vw, 66px); text-shadow: 0 4px 30px rgba(0,0,0,.5); }
+.frame .ost i { font-style: normal; color: var(--lime); }
+.frame .tc { position: absolute; right: 3%; top: 5%; z-index: 3; font: 500 12px var(--mono); color: rgba(255,255,255,.7); letter-spacing: .08em; }
+.frame .rec { position: absolute; left: 3%; top: 5%; z-index: 3; width: 12px; height: 12px; border-radius: 50%; animation: rec 1s steps(1, end) infinite; }
+@keyframes rec { 0% { background: var(--red); box-shadow: 0 0 18px var(--red); } 50% { background: var(--green); box-shadow: 0 0 18px var(--green); } }
+.frame .timer { position: absolute; right: 5%; bottom: 9%; z-index: 3; font: 500 clamp(28px, 3.4vw, 52px)/1 var(--mono); color: var(--lime); }
+.info .num { font: 500 12px var(--mono); color: var(--lime); letter-spacing: .1em; }
+.info h3 { font-size: clamp(40px, 4.2vw, 64px); margin-top: 10px; }
+.info .vo { margin-top: 18px; font-size: clamp(18px, 1.5vw, 22px); font-style: italic; font-weight: 400; line-height: 1.4; color: var(--fg); }
+.info .vo::before { content: "Talsetning · enska"; display: block; font: 500 10px var(--mono); font-style: normal; letter-spacing: .2em; color: var(--muted); margin-bottom: 6px; }
+.info .is { margin-top: 16px; color: var(--soft); font-size: 15px; }
+.info .snd { margin-top: 14px; font: 500 12px var(--mono); color: var(--muted); }
+.info .snd b { color: var(--soft); font-weight: 500; }
+.plate { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 80% at 50% 40%, #1b2633, #07090c); }
+.dotsvg { width: 62%; margin-top: -24%; }
+.score { text-align: center; }
+.score .eq { font-weight: 900; font-stretch: 75%; font-size: clamp(44px, 6vw, 92px); line-height: 1; }
+.score .eq i { font-style: normal; color: var(--lime); }
+.score .lbl { margin-top: 12px; font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.score .prog { margin-top: 20px; display: flex; justify-content: center; gap: 10px; align-items: flex-end; height: 70px; }
+.score .prog div { width: 46px; background: #2a3644; display: flex; justify-content: center; padding-top: 4px; font: 700 11px var(--mono); }
+.score .prog div:last-child { background: var(--lime); color: var(--ink); }
+
+
+/* ---------- real clips ---------- */
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.clip { margin: 0; }
+.clip .box { position: relative; overflow: hidden; background: #05070a; }
+.clip.tall .box { aspect-ratio: 4 / 5; }
+.clip.wide .box { aspect-ratio: 16 / 9; }
+.clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1) saturate(.88) brightness(.92); }
+.clip figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 14px; color: var(--soft); }
+.clip figcaption b { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lime); white-space: nowrap; }
+.real { position: absolute; z-index: 4; right: 3%; top: 13%; overflow: hidden; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 40px rgba(0,0,0,.6); background: #000; }
+.real.tall { width: 20%; aspect-ratio: 9 / 16; }
+.real.wide { width: 30%; aspect-ratio: 16 / 9; }
+.real video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.real span { position: absolute; left: 6px; top: 6px; z-index: 1; font: 500 9px var(--mono); letter-spacing: .14em; color: var(--ink); background: var(--lime); padding: 2px 5px; }
+@media (max-width: 960px) { .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- look ---------- */
+.look { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.sw { aspect-ratio: 1; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+.sw b { font-weight: 800; font-size: 20px; font-stretch: 85%; text-transform: uppercase; }
+.sw span { font: 500 11px var(--mono); letter-spacing: .08em; }
+.specs { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+.spec { background: var(--card); padding: 28px; }
+.spec .big { font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: clamp(56px, 7vw, 110px); line-height: .85; }
+.spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.spec li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; font-size: 15px; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.spec li span { font: 500 11px var(--mono); color: var(--lime); letter-spacing: .1em; text-transform: uppercase; padding-top: 3px; }
+
+/* ---------- end ---------- */
+.end { position: relative; height: clamp(440px, 70vh, 720px); }
+.end .graded { position: absolute; inset: 0; }
+.end .graded > img { object-position: 50% 45%; }
+.end .copy { position: absolute; left: 0; right: 0; bottom: 48px; z-index: 2; }
+.end h2 { font-size: clamp(48px, 9vw, 140px); }
+.end h2 i { font-style: normal; color: var(--lime); }
+footer { padding-block: 24px 40px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .statement, .specs { grid-template-columns: minmax(0, 1fr); }
+  .rules { grid-template-columns: minmax(0, 1fr); }
+  .rule { aspect-ratio: 4 / 5; }
+  .shot, .shot:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .shot:nth-child(even) .frame { order: 0; }
+  .look { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip { grid-auto-columns: minmax(260px, 78%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cone-flip img.g, .cone-flip .halo, .flip img, .frame .rec { animation: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero" id="hero">
+  <canvas id="cones3d" aria-label="Fimm ljósakeilur á grasi sem blikka rautt og grænt"></canvas>
+  <div class="top"><div class="wrap">
+    <span class="slate"><b>TOTALTEMPO</b> × BATTAR</span>
+    <span class="slate">Treatment 01 · <b>400 Touches</b> · Bandaríkin · 75 sek · 16:9 + 9:16</span>
+  </div></div>
+  <div class="bottom"><div class="wrap">
+    <h1>400 touches<span class="dot">.</span></h1>
+    <div class="tag">
+      <p>Kynningarmyndband fyrir bandaríska markaðinn.<small>Hratt og skýrt, með keilum sem blikka. Myndin sjálf er á ensku, allt annað hér er á íslensku.</small></p>
+      <span class="slate">Nóv 2026 · GETA Media</span>
+    </div>
+  </div></div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="label"><span>01</span><span>Hugmyndin</span></div>
+    <div class="statement">
+      <ol>
+        <li>Engin bið í röð.</li>
+        <li class="on">Battinn <em>sendir boltann til baka.</em></li>
+        <li class="on">400 sendingar. 25 mínútur.</li>
+        <li class="on">Svo <em>mælum við það.</em></li>
+      </ol>
+      <aside><b>Í einni setningu</b>Við sýnum Bandaríkjamönnum hvernig BATTAR virkar: fyrst æfingarnar í battareitnum, svo prófin tvö í Battar-herberginu og loks TEMPO SCORE sem sýnir framfarirnar.<br><br><b>Hvaðan talan kemur</b>Handbókin „Grunnæfingarnar átta“: hver leikmaður nær um 400 sendingum í æfingunum átta, og tólf leikmenn klára þær á um 25 mínútum.</aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><span>02</span><span>Útlitið</span></div>
+  </div>
+  <div class="wrap">
+    <div class="strip" tabindex="0" aria-label="Myndir úr 3D-heiminum">
+      <figure><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><figcaption><span>A001</span><span>Lágt og nálægt</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/macro_ball.jpg" alt="Boltinn á rauða punktinum"></div><figcaption><span>A002</span><span>Boltinn</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/reitur.jpg" alt="Battareiturinn ofan frá"></div><figcaption><span>A003</span><span>Battareiturinn</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/macro_led.jpg" alt="Batti með grænu ljósi"></div><figcaption><span>A004</span><span>Græna ljósið</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><figcaption><span>A005</span><span>Battar-herbergið</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/end.jpg" alt="Battar og keilur í myrkri"></div><figcaption><span>A006</span><span>Heimurinn</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><span>03</span><span>Alvöru klippur</span></div>
+    <p style="color:var(--soft);max-width:62ch;margin:-12px 0 32px">Úr efninu sem við eigum nú þegar. Í myndinni blöndum við alvöru klippum og 3D: 3D útskýrir og alvöru klippan sýnir að þetta er raunverulegt.</p>
+    <div class="clips">
+      <figure class="clip tall"><div class="box"><video src="v/random.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Batti lýsist grænn og leikmaðurinn finnur hann.<b>RANDOM</b></figcaption></figure>
+      <figure class="clip tall"><div class="box"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Beno í 20 sekúndna prófinu.<b>20SEK</b></figcaption></figure>
+      <figure class="clip tall"><div class="box"><video src="v/aefing.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Battarnir í notkun á æfingu.<b>Æfing</b></figcaption></figure>
+      <figure class="clip wide"><div class="box"><video src="v/keila.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Alvöru ljósakeilan í salnum.<b>Keilan</b></figcaption></figure>
+      <figure class="clip wide"><div class="box"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Lágt skot við grasið, fætur og bolti.<b>Lágt skot</b></figcaption></figure>
+      <figure class="clip wide"><div class="box"><video src="v/salur.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Salurinn hjá BATTAR.<b>Salurinn</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><span>04</span><span>Þrjár reglur</span></div>
+    <div class="rules">
+      <article class="rule">
+        <div class="graded cone-flip">
+          <img src="r/macro_cone_red.jpg" alt="Ljósakeila, rauð">
+          <img class="g" src="r/macro_cone_green.jpg" alt="Ljósakeila, græn">
+          <span class="halo"></span>
+        </div>
+        <div class="copy"><span class="n">Regla 01</span><h3>Blikk.</h3><p>Keilurnar blikka rautt og grænt á slaginu. Hvert blikk er klipp í myndinni.</p></div>
+      </article>
+      <article class="rule">
+        <div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í batta"></div>
+        <div class="copy"><span class="n">Regla 02</span><h3>Hraði.</h3><p>Aldrei kyrrt. Boltinn er alltaf á ferð og myndavélin fylgir honum, lágt við grasið.</p></div>
+      </article>
+      <article class="rule">
+        <div class="clear"><div class="big">One touch.<br>Step back.<br><i>Open up.</i></div></div>
+        <div class="copy"><span class="n">Regla 03</span><h3>Skýrt.</h3><p>Ein stutt setning á skjánum í einu. Skilst án hljóðs, í símanum.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><span>05</span><span>Myndin · 75 sek</span></div>
+    <p style="color:var(--soft);max-width:62ch;margin:-12px 0 40px">Stóri textinn á myndunum og talsetningin eru á ensku, nákvæmlega eins og í myndinni sjálfri. Litli ramminn merktur ALVÖRU sýnir klippuna sem við klippum inn með 3D-skotinu.</p>
+    <div class="film">
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><div class="real wide"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:00</span><div class="ost">400 passes.<br><i>25 minutes.</i></div></div>
+        <div class="info"><span class="num">01 · Krókurinn</span><h3>Talan</h3><p class="vo">“This is how players in Iceland get 400 passes in 25 minutes.”</p><p class="is">Boltinn rúllar lágt við grasið að batta. Keilurnar blikka á hverju slagi.</p><p class="snd"><b>Hljóð</b> · bolti í batta + bassi á hverju blikki</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/line.jpg" alt="Boltar í röð, einn á ferð"></div><span class="tc">00:00:05</span><div class="ost">No lines.<br><i>No waiting.</i></div></div>
+        <div class="info"><span class="num">02 · Vandinn</span><h3>Röðin</h3><p class="vo">“No lines. No waiting. Everyone is on the ball.”</p><p class="is">Boltar í röð sem bíða. Einn fer af stað og stoppar aldrei.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/board.jpg" alt="Bolti í batta og til baka"></div><span class="tc">00:00:12</span><div class="ost">The board<br><i>passes back.</i></div></div>
+        <div class="info"><span class="num">03 · Battinn</span><h3>BATTAR</h3><p class="vo">“Custom-built rebound boards from Iceland. Pass it in, and it comes right back.”</p><p class="is">Boltinn fer í battann og strax til baka. Línan sýnir leiðina.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/reitur.jpg" alt="Battareiturinn ofan frá"></div><div class="real tall"><video src="v/aefing.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:20</span><div class="ost">4 boards.<br><i>3 players.</i></div></div>
+        <div class="info"><span class="num">04 · Æfingarnar</span><h3>Battareiturinn</h3><p class="vo">“Eight drills. One player works in the middle, two feed the ball. Then they rotate.”</p><p class="is">Fjórir battar 2,5 m frá miðju. A er í miðjunni og B og C senda á hann. A sendir viðstöðulaust í batta, bakkar, opnar líkamann og skilar boltanum. Úr handbókinni.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><span class="tc">00:00:32</span><div class="ost">Then<br><i>test it.</i></div></div>
+        <div class="info"><span class="num">05 · Prófin</span><h3>Battar-herbergið</h3><p class="vo">“Then you test it. Six boards. One player. One red spot.”</p><p class="is">Sex battar í hring um rauða punktinn, um 3 m frá, eins og uppsetningin í herberginu. Hér eru prófin tvö tekin.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/sek20.jpg" alt="Tveir battar, til skiptis"></div><div class="real tall"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="tc">00:00:42</span><span class="timer">0:20</span><div class="ost">20 seconds.<br><i>Left. Right.</i></div></div>
+        <div class="info"><span class="num">06 · Próf eitt</span><h3>20SEK</h3><p class="vo">“Twenty seconds. Left board, right board. Every good pass counts.”</p><p class="is">Leikmaðurinn stendur á rauða punktinum og sendir til skiptis á tvo batta. Klukkan telur niður.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="graded"><img src="r/random.jpg" alt="Bolti á leið í upplýstan batta"></div><div class="real tall"><video src="v/random.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:50</span><div class="ost">Find the<br><i>green board.</i></div></div>
+        <div class="info"><span class="num">07 · Próf tvö</span><h3>RANDOM</h3><p class="vo">“A board lights up. Hit it, and the next one lights up.”</p><p class="is">Einn batti lýsist grænn. Um leið og boltinn hittir kviknar á þeim næsta.</p></div>
+      </article>
+
+      <article class="shot">
+        <div class="frame"><div class="plate"><div class="score"><div class="eq">27 × 19 = <i>513</i></div><div class="lbl">20SEK × Random = Tempo Score</div><div class="prog" aria-label="Benedikt: 187, 252, 408, 475"><div style="height:39%">187</div><div style="height:53%">252</div><div style="height:86%">408</div><div style="height:100%">475</div></div></div></div><span class="tc">00:00:58</span></div>
+        <div class="info"><span class="num">08 · Skorið</span><h3>TEMPO SCORE</h3><p class="vo">“Multiply the two. That’s your Tempo Score. Benedikt went from 187 to 475.”</p><p class="is">Tvö próf verða ein tala. Dæmi: 27 × 19 = 513. Svo framfarir Benos á fjórum æfingum: 187, 252, 408 og 475.</p></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="label"><span>06</span><span>Útlit og hljóð</span></div>
+    <div class="look">
+      <div class="sw" style="background:#9aeb2c;color:#0a0e13"><b>Lime</b><span>#9AEB2C · vörumerkið</span></div>
+      <div class="sw" style="background:#161d27;border:1px solid rgba(255,255,255,.1)"><b>Navy</b><span>#161D27 · grunnur</span></div>
+      <div class="sw" style="background:#ff2d2d;color:#0a0e13"><b>Rauð keila</b><span>blikk</span></div>
+      <div class="sw" style="background:#25ff5c;color:#0a0e13"><b>Græn keila</b><span>blikk</span></div>
+    </div>
+    <div class="specs">
+      <div class="spec"><span class="slate">Letur · Mona Sans 900 Condensed</span><div class="big" style="margin-top:18px">Every<br>touch<br><span class="lime">counts.</span></div></div>
+      <div class="spec"><ul>
+        <li><span>Litir</span>Dökkt og mikil andstæða. Grasið djúpgrænt og ljósin glóa.</li>
+        <li><span>Heimurinn</span>Alvöru klippur úr salnum blandaðar við 3D. Battarnir í 3D standa eins og í Battar-herberginu og battareitnum í handbókinni.</li>
+        <li><span>Hljóð</span>Bolti í batta er trumban. Bassi á hverju keilublikki.</li>
+        <li><span>Rödd</span>Amerísk rödd, hlý og örugg. Sagt „soccer“, fet og stuttar setningar.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" style="padding:0">
+  <div class="graded"><img src="r/end.jpg" alt="Battar og keilur í myrkri"></div>
+  <div class="copy"><div class="wrap">
+    <span class="slate">09 · Endir · 00:01:12</span>
+    <h2 style="margin-top:14px">totaltempo<i>.com</i></h2>
+    <p style="margin-top:14px;font-size:20px;color:var(--soft)">„Train with purpose. Track the progress.“</p>
+  </div></div>
+</section>
+
+<footer><div class="wrap"><span class="slate">TOTALTEMPO × BATTAR · Treatment 01 · 400 Touches</span><span class="slate">GETA Media · 30.11.2026</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Hero: five light cones on turf, modelled on the cones in the BATTAR hall, flashing red and green in a chase. */
+(() => {
+  const canvas = document.getElementById('cones3d');
+  if (!canvas || !window.THREE) return;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return; }
+  const box = canvas.parentElement;
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#05070a');
+  scene.fog = new THREE.FogExp2('#05070a', .085);
+  const camera = new THREE.PerspectiveCamera(30, 1.6, .1, 80);
+
+  // turf texture
+  const tc = document.createElement('canvas'); tc.width = tc.height = 512;
+  const g = tc.getContext('2d');
+  g.fillStyle = '#244a22'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 26000; i++) {
+    const s = 50 + Math.random() * 80;
+    g.fillStyle = `rgba(${s * .5 | 0},${s * 1.12 | 0},${s * .42 | 0},${.25 + Math.random() * .45})`;
+    g.fillRect(Math.random() * 512, Math.random() * 512, 1, 2 + Math.random() * 4);
+  }
+  const turf = new THREE.CanvasTexture(tc);
+  turf.wrapS = turf.wrapT = THREE.RepeatWrapping; turf.repeat.set(14, 14); turf.encoding = THREE.sRGBEncoding;
+  turf.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ map: turf, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  // shared parts
+  const black = new THREE.MeshStandardMaterial({ color: '#141619', roughness: .5, metalness: .12 });
+  const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 80);
+  const bodyGeo = lathe([[0,0],[1.0,0],[1.04,.03],[1.04,.09],[1.0,.12],[.97,.13],[.99,.16],[.99,.2],[.95,.22],[.92,.23],[.94,.26],[.94,.29],[.9,.31],[.86,.32],[.6,1.02],[.59,1.04]]);
+  const bandGeo = lathe([[.6,1.04],[.47,1.38]]);
+  const topGeo = lathe([[.47,1.38],[.46,1.40],[.24,1.86],[.22,1.9],[.17,1.93],[0,1.94]]);
+  const rimGeo = new THREE.TorusGeometry(.13, .035, 12, 40);
+  const holeGeo = new THREE.CircleGeometry(.12, 32);
+  const holeMat = new THREE.MeshBasicMaterial({ color: '#030405' });
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sg = sc.getContext('2d'); const grd = sg.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,255,255,.35)'); grd.addColorStop(.35, 'rgba(255,255,255,.16)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  sg.fillStyle = grd; sg.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(sc);
+
+  const RED = new THREE.Color('#ff2d2d'), GREEN = new THREE.Color('#25ff5c');
+  const spots = [[-3.4, -1.2], [-1.4, .6], [.9, -.4], [3.1, 1.0], [5.4, -.9]];
+  const cones = spots.map(([x, z], i) => {
+    const grp = new THREE.Group(); grp.position.set(x, 0, z); grp.rotation.y = i * 1.3; scene.add(grp);
+    const add = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; grp.add(m); return m; };
+    add(bodyGeo, black); add(topGeo, black);
+    const bandMat = new THREE.MeshStandardMaterial({ color: '#000000', emissive: RED, emissiveIntensity: 1, roughness: .35 });
+    bandMat.toneMapped = false; bandMat.fog = false; add(bandGeo, bandMat);
+    const rim = add(rimGeo, black); rim.position.y = 1.94; rim.rotation.x = -Math.PI / 2 + .25;
+    const hole = new THREE.Mesh(holeGeo, holeMat); hole.position.y = 1.945; hole.rotation.x = -Math.PI / 2 + .25; grp.add(hole);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: RED, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+    glow.scale.set(3.6, 2.4, 1); glow.position.set(x, 1.21, z); scene.add(glow);
+    const light = new THREE.PointLight(RED, 4, 7, 1.6); light.position.set(x, 1.0, z); scene.add(light);
+    return { bandMat, glow, light, phase: i };
+  });
+
+  scene.add(new THREE.HemisphereLight('#8aa0b8', '#0d1a0c', .28));
+  const key = new THREE.DirectionalLight('#dfe8ff', .75); key.position.set(-5, 9, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); scene.add(key);
+  const rimL = new THREE.DirectionalLight('#9aeb2c', .35); rimL.position.set(4, 3, -8); scene.add(rimL);
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w / h < 1 ? 46 : 30; camera.updateProjectionMatrix();
+  }
+  size(); addEventListener('resize', size);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(box);
+  box.style.backgroundImage = 'none';
+
+  const STEP = .42;
+  function frame(ms) {
+    const t = reduce ? 1.3 : ms / 1000;
+    const step = Math.floor(t / STEP), into = (t % STEP) / STEP;
+    cones.forEach((c, i) => {
+      const active = step % cones.length === i;
+      const col = (Math.floor(step / cones.length) + i) % 2 ? GREEN : RED;
+      const k = active ? Math.min(1, into * 10) * (1 - .35 * into) : .22;
+      c.bandMat.emissive.copy(col); c.bandMat.emissiveIntensity = .15 + .95 * k;
+      c.glow.material.color.copy(col); c.glow.material.opacity = .05 + .75 * k;
+      c.light.color.copy(col); c.light.intensity = .4 + 8 * k;
+    });
+    const drift = reduce ? 0 : Math.sin(t * .11) * 1.4;
+    camera.position.set(1 + drift, 1.9, 13.5);
+    camera.lookAt(1 + drift * .4, .15, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
