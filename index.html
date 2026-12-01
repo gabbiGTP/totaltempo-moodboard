@@ -9,25 +9,26 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Mona+Sans:ital,wdth,wght@0,75..125,300..900;1,75..125,300..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Film treatment for "400 Touches". Single committed dark, cinematic look in the Total Tempo palette.
    Layout: 3D hero of chasing light cones, a four-line statement, a graded film strip, the three rules,
    the film scene by scene in 16:9 frames, look and sound, and a full-bleed end card. */
 :root {
   color-scheme: dark;
-  --ink: #0a0e13;
-  --navy: #161d27;
-  --card: #121922;
+  --ink: #050607;
+  --navy: #101214;
+  --card: #0e1012;
   --line: rgba(255,255,255,.10);
   --fg: #ffffff;
   --soft: #c9d0d9;
   --muted: #7f8a98;
-  --lime: #9aeb2c;
+  --lime: #71decb; /* TOTALTEMPO mint, sampled from the cone light on totaltempo.com; confirm against the Figma DS */
   --red: #ff2d2d;
   --green: #25ff5c;
-  --display: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --head: "Archivo Black", "Arial Black", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; }
 html { background: var(--ink); }
@@ -204,6 +205,34 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 @media (prefers-reduced-motion: reduce) {
   .cone-flip img.g, .cone-flip .halo, .flip img, .frame .rec { animation: none; }
 }
+
+/* ---------- TOTALTEMPO type (as on totaltempo.com): Archivo Black headlines ---------- */
+h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .statement li { font-family: var(--head); font-weight: 400; font-stretch: normal; letter-spacing: -.02em; }
+.hero h1 { font-size: clamp(44px, 10.5vw, 168px); line-height: .9; }
+.frame .ost { font-size: clamp(22px, 3.2vw, 48px); line-height: .92; }
+.statement li { font-size: clamp(28px, 4.1vw, 60px); line-height: 1.02; }
+.rule h3 { font-size: clamp(44px, 4.8vw, 72px); }
+.info h3 { font-size: clamp(30px, 3.2vw, 48px); line-height: .95; }
+.clear .big { font-size: clamp(34px, 4vw, 60px); line-height: .95; }
+.spec .big { font-size: clamp(44px, 5.4vw, 84px); line-height: .9; }
+.score .tp { font-size: clamp(26px, 3.4vw, 50px); }
+.end h2 { font-size: clamp(40px, 7.4vw, 116px); }
+.brandmark { height: clamp(20px, 2.2vw, 28px); width: auto; display: block; }
+.hero .top .wrap { align-items: center; }
+.end .tt { height: clamp(36px, 5vw, 64px); width: auto; display: block; margin-bottom: 18px; }
+
+/* ---------- futuristic HUD on every frame ---------- */
+.frame.hud::before { content: ""; position: absolute; inset: 3.2%; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(var(--lime), var(--lime)) top left / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) top left / 1.5px 18px no-repeat,
+    linear-gradient(var(--lime), var(--lime)) top right / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) top right / 1.5px 18px no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom left / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) bottom left / 1.5px 18px no-repeat,
+    linear-gradient(var(--lime), var(--lime)) bottom right / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) bottom right / 1.5px 18px no-repeat; opacity: .85; }
+.frame.hud::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(180deg, rgba(113,222,203,.05) 0 1px, transparent 1px 4px); }
+.frame .readout { position: absolute; z-index: 3; right: 5%; bottom: 9%; font: 500 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.75); }
+.frame .readout b { display: block; font: 500 clamp(26px, 3vw, 46px)/1 var(--mono); color: var(--lime); letter-spacing: .04em; margin-top: 4px; }
+.frame .ask { position: absolute; z-index: 3; left: 3%; top: 5%; font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #ffd34d; padding: 3px 7px; }
 </style>
 
 <div class="grain" aria-hidden="true"></div>
@@ -211,14 +240,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <header class="hero" id="hero">
   <canvas id="cones3d" aria-label="Fimm ljósakeilur á grasi sem blikka rautt og grænt"></canvas>
   <div class="top"><div class="wrap">
-    <span class="slate"><b>TOTALTEMPO</b> × BATTAR</span>
-    <span class="slate">Treatment 01 · <b>500+ Touches</b> · Bandaríkin · 75 sek · 16:9 + 9:16</span>
+    <img class="brandmark" src="r/tt-logo.png" alt="TOTALTEMPO">
+    <span class="slate">Treatment 01 · <b>500+ Touches</b> · BATTAR rebounders · 45 sek · 16:9 + 9:16</span>
   </div></div>
   <div class="bottom"><div class="wrap">
     <h1>500+ touches<span class="dot">.</span></h1>
     <div class="tag">
-      <p>Kynningarmyndband fyrir bandaríska markaðinn.<small>Hratt og skýrt, með keilum sem blikka. Myndin sjálf er á ensku, allt annað hér er á íslensku.</small></p>
-      <span class="slate">Nóv 2026 · GETA Media</span>
+      <p>Kynningarmyndband TOTALTEMPO fyrir bandaríska markaðinn.<small>Stutt, hratt og svolítið framtíðarlegt. Virkar á bás og til að senda áfram. Myndin er á ensku, allt annað hér er á íslensku.</small></p>
+      <span class="slate">Des 2026 · GETA Media</span>
     </div>
   </div></div>
 </header>
@@ -227,12 +256,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="label"><span>Nýtt</span><span>Lagað eftir athugasemdum Vésteins · 1. des</span></div>
     <div class="notes">
-      <div><b>„Ljósin blikka á slaginu“</b>Átti við að við klippum í takt við tónlistina. Nú stendur það berum orðum.</div>
-      <div><b>Skönnunin</b>Ný sena 04: hægt á þegar hann lítur upp, hringur á höfuðið og lína að græna ljósinu.</div>
-      <div><b>Iceland</b>Tekið út alls staðar. „Battinn sendir til baka“ er líka farið.</div>
-      <div><b>Leikmaðurinn sem teygir sig</b>Klippan er tekin út úr moodboardinu og myndinni.</div>
-      <div><b>Then you test it</b>Í staðinn kemur „Progress tracking with Tempo points“, stutt og án útskýringa.</div>
-      <div><b>Minna útskýrt</b>Æfingarnar, uppsetningin og formúlan eru farnar. Við sýnum hvað við gerum, ekki hvernig.</div>
+      <div><b>45 sekúndur</b>Myndin er stytt úr 75 í 45 sekúndur, sex senur og endir.</div>
+      <div><b>Kjarninn</b>Alltaf tilbúinn, skannar, tekur hratt á móti og skilar hratt. Muscle memory í senu 05.</div>
+      <div><b>Skönnunin</b>Eigin sena: hægt á þegar hann lítur upp, hringur á höfuðið og lína að græna ljósinu.</div>
+      <div><b>TOTALTEMPO fremst</b>TOTALTEMPO-logo, letur og litir eins og á totaltempo.com. BATTAR sést áfram á rebounderunum.</div>
+      <div><b>Tempo points</b>Progress tracking with Tempo points, ritað eins og í 20SEK og RANDOM (POINTS). Engin formúla.</div>
+      <div><b>Minna útskýrt</b>Ekkert Iceland, engin „battinn sendir til baka“, engar æfingar eða uppsetningar.</div>
     </div>
   </div>
 </section>
@@ -242,12 +271,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="label"><span>01</span><span>Hugmyndin</span></div>
     <div class="statement">
       <ol>
-        <li>Stuttar lotur. Gæðasnertingar.</li>
-        <li class="on">500–600 snertingar. 45 mínútur.</li>
-        <li class="on">Skannar á <em>sekúndubroti.</em></li>
-        <li class="on">Framfarir mældar með <em>Tempo points.</em></li>
+        <li>500–600 snertingar. 45 mínútur.</li>
+        <li class="on">Alltaf tilbúinn. <em>Skannar.</em></li>
+        <li class="on">Tekur hratt á móti. <em>Skilar hratt.</em></li>
+        <li class="on">Þar til það verður <em>muscle memory.</em></li>
       </ol>
-      <aside><b>Í einni setningu</b>Við sýnum <i>hvað</i> TOTALTEMPO gerir, ekki <i>hvernig</i>: fjöldi snertinga, hraði, skönnun og framfarir sem sjást í tölum. Æfingarnar sjálfar eru ekki útskýrðar, svo enginn getur leikið þær eftir.<br><br><b>Hvaðan talan kemur</b>Vésteinn (30. nóv): æfingin er 45 mínútur og gefur líklega 500–600 snertingar, eftir getu leikmannsins.</aside>
+      <aside><b>Í einni setningu</b>Leikmaðurinn er alltaf tilbúinn, skannar í kringum sig, tekur hratt á móti og skilar hratt, og TOTALTEMPO mælir framfarirnar í Tempo points. Við sýnum <i>hvað</i> við gerum, ekki <i>hvernig</i>.<br><br><b>Hvaðan talan kemur</b>Vésteinn (30. nóv): æfingin er 45 mínútur og gefur líklega 500–600 snertingar, eftir getu leikmannsins.</aside>
     </div>
   </div>
 </section>
@@ -300,7 +329,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="copy"><span class="n">Regla 02</span><h3>Hraði.</h3><p>Aldrei kyrrt. Boltinn er alltaf á ferð og myndavélin fylgir honum, lágt við grasið.</p></div>
       </article>
       <article class="rule">
-        <div class="clear"><div class="big">Short sessions.<br>Quality touches.<br><i>Tempo points.</i></div></div>
+        <div class="clear"><div class="big">Scan.<br>Receive.<br><i>Release.</i></div></div>
         <div class="copy"><span class="n">Regla 03</span><h3>Skýrt.</h3><p>Ein stutt setning á skjánum í einu. Skilst án hljóðs, í símanum.</p></div>
       </article>
     </div>
@@ -309,38 +338,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="label"><span>05</span><span>Myndin · 75 sek</span></div>
+    <div class="label"><span>05</span><span>Myndin · 45 sek</span></div>
     <p style="color:var(--soft);max-width:62ch;margin:-12px 0 40px">Stóri textinn á myndunum og talsetningin eru á ensku, nákvæmlega eins og í myndinni sjálfri. Litli ramminn merktur ALVÖRU sýnir klippuna sem við klippum inn með 3D-skotinu.</p>
     <div class="film">
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><div class="real wide"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:00</span><div class="ost" style="bottom:12%">500+ touches.<br><i>45 minutes.</i></div><span class="fine">*Depending on the player</span></div>
-        <div class="info"><span class="num">01 · Krókurinn</span><h3>Talan</h3><p class="vo">“500 to 600 touches. In one 45-minute session.”</p><p class="is">Boltinn rúllar lágt við grasið að rebounderunum. Klippt í takt við tónlistina. Lítill fyrirvari á skjánum: <i>depending on the player</i>.</p><p class="snd"><b>Hljóð</b> · bolti í batta + bassi á taktinum</p></div>
+        <div class="frame hud"><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><div class="real wide"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:00</span><span class="readout">TOUCHES <b data-count="512">000</b></span><div class="ost" style="bottom:12%">500+ touches.<br><i>45 minutes.</i></div><span class="fine">*Depending on the player</span></div>
+        <div class="info"><span class="num">01 · Krókurinn · 5 sek</span><h3>Talan</h3><p class="vo">“500 to 600 touches. In one 45-minute session.”</p><p class="is">Boltinn rúllar lágt við grasið. Snertingateljari í horninu tikkar upp á hverri snertingu. Klippt í takt við tónlistina.</p><p class="snd"><b>Hljóð</b> · bolti í batta + bassi á taktinum</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í rebounder"></div><span class="tc">00:00:08</span><div class="ost">Short sessions.<br><i>Quality touches.</i></div></div>
-        <div class="info"><span class="num">02 · Fyrir hverja</span><h3>Stuttar lotur</h3><p class="vo">“Short work periods mean top-quality touches. The perfect extra session for busy players.”</p><p class="is">Stuttar vinnulotur tryggja gæðasnertingar. Fullkomin aukaæfing fyrir upptekna leikmenn sem vilja hreinni snertingu, betri sendingar og hærra tempó.</p></div>
+        <div class="frame hud"><div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í rebounder"></div><span class="tc">00:00:05</span><div class="ost">Short work periods.<br><i>Quality touches.</i></div></div>
+        <div class="info"><span class="num">02 · Fyrir hverja · 6 sek</span><h3>Stuttar vinnulotur</h3><p class="vo">“Short work periods. Quality touches. Built for busy players.”</p><p class="is">Stuttar vinnulotur tryggja gæðasnertingar. Fullkomin aukaæfing fyrir upptekna leikmenn sem vilja hreinni snertingu, betri sendingar og hærra tempó.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/macro_led.jpg" alt="Rebounder með grænu ljósi"></div><span class="tc">00:00:16</span><div class="ost">Green light.<br><i>Go.</i></div></div>
-        <div class="info"><span class="num">03 · Ljósið</span><h3>Græna ljósið</h3><p class="vo">“Green means go. Every rep at game speed.”</p><p class="is">Nærmynd af rebounder þegar græna ljósið kviknar, beint á taktinum. Leiðir beint inn í skönnunina í senu 04.</p></div>
+        <div class="frame hud"><div class="graded"><img src="r/macro_led.jpg" alt="Rebounder með grænu ljósi"></div><span class="tc">00:00:11</span><div class="ost">Always<br><i>ready.</i></div></div>
+        <div class="info"><span class="num">03 · Viðbragð · 4 sek</span><h3>Alltaf tilbúinn</h3><p class="vo">“Always ready. Eyes up before the ball arrives.”</p><p class="is">Græna ljósið kviknar á taktinum og leikmaðurinn er þegar tilbúinn. Ljósið er merkið, ekki aðalatriðið.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/scan.jpg" alt="Leikmaður lítur upp að upplýstum rebounder"></div><svg class="scanfx" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="10" cy="13.4" r="5.2"/><path class="sight" d="M14.6 15.4 Q55 20 91.5 36.5"/><circle class="ring" cx="92.6" cy="38.6" r="3.6"/></svg><div class="real wide" style="top:auto;bottom:5%;right:auto;left:38%;width:26%"><video src="v/scan.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU · HÆGT</span></div><span class="rec"></span><span class="tc">00:00:25</span><span class="flag">SCAN</span><div class="ost" style="bottom:auto;top:14%;left:auto;right:6%;text-align:right">Scan.<br><i>Split second.</i></div></div>
-        <div class="info"><span class="num">04 · Skönnunin</span><h3>Sekúndubrot</h3><p class="vo">“Head up. Scan. Find the green light in a split second.”</p><p class="is">Leikmaðurinn úr RANDOM-klippunni. Um leið og hann lítur upp hægjum við á myndinni, setjum hring á höfuðið og línu að græna ljósinu. Svo fer allt aftur á fullan hraða þegar hann sendir.</p><p class="snd"><b>Hljóð</b> · hljóðið dettur út í hæginguna, svo smellur í batta</p></div>
+        <div class="frame hud"><div class="graded"><img src="r/scan.jpg" alt="Leikmaður lítur upp að upplýstum rebounder"></div><svg class="scanfx" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="10" cy="13.4" r="5.2"/><path class="sight" d="M14.6 15.4 Q55 20 91.5 36.5"/><circle class="ring" cx="92.6" cy="38.6" r="3.6"/></svg><div class="real wide" style="top:auto;bottom:5%;right:auto;left:38%;width:26%"><video src="v/scan.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU · HÆGT</span></div><span class="rec"></span><span class="tc">00:00:15</span><span class="flag">SCAN</span><div class="ost" style="bottom:auto;top:14%;left:auto;right:6%;text-align:right">Scan.<br><i>Split second.</i></div></div>
+        <div class="info"><span class="num">04 · Skönnunin · 9 sek</span><h3>Sekúndubrot</h3><p class="vo">“Scan. Receive fast. Release fast.”</p><p class="is">Leikmaðurinn úr RANDOM-klippunni. Um leið og hann lítur upp hægjum við á, setjum hring á höfuðið og línu að græna ljósinu. Svo fer allt aftur á fullan hraða þegar hann tekur á móti og skilar.</p><p class="snd"><b>Hljóð</b> · hljóðið dettur út í hæginguna, svo smellur í batta</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><div class="real tall"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="tc">00:00:42</span><div class="ost">Progress<br><i>tracking.</i></div></div>
-        <div class="info"><span class="num">05 · Mælingin</span><h3>Framfarir</h3><p class="vo">“Every player is tested. Every session is tracked.”</p><p class="is">Beno í prófi í Battar-herberginu. Engar reglur á skjánum, aðeins að frammistaðan er mæld.</p></div>
+        <div class="frame hud"><div class="graded"><img src="r/random.jpg" alt="Bolti á leið í upplýstan batta"></div><span class="tc">00:00:24</span><span class="ask">Spurning til Vésteins</span><div class="ost">Muscle<br><i>memory.</i></div></div>
+        <div class="info"><span class="num">05 · Endurtekningin · 6 sek</span><h3>Muscle memory</h3><p class="vo">“Hundreds of touches. Until it’s muscle memory.”</p><p class="is">Hraðar klippur af snertingum hver á eftir annarri. Það sem leikmaðurinn þurfti að hugsa um verður sjálfvirkt.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="plate"><div class="score"><div class="tp">Tempo<br><i>points.</i></div><div class="prog" aria-label="Benedikt: 187, 252, 408, 475"><div style="height:39%">187</div><div style="height:53%">252</div><div style="height:86%">408</div><div style="height:100%">475</div></div><div class="lbl">Benedikt · 4 mælingar</div></div></div><span class="tc">00:00:54</span></div>
-        <div class="info"><span class="num">06 · Skorið</span><h3>Tempo points</h3><p class="vo">“Progress tracking with Tempo points. Benedikt went from 187 to 475.”</p><p class="is">Súlurnar vaxa ein af annarri: 187, 252, 408, 475. Engin formúla á skjánum.</p></div>
+        <div class="frame hud"><div class="plate"><div class="score"><div class="lbl" style="margin:0 0 14px">Progress tracking</div><div class="tp">Tempo<br><i>points.</i></div><div class="prog" aria-label="Benedikt: 187, 252, 408, 475"><div style="height:39%">187</div><div style="height:53%">252</div><div style="height:86%">408</div><div style="height:100%">475</div></div><div class="lbl">Benedikt</div></div></div><div class="real tall"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="tc">00:00:30</span></div>
+        <div class="info"><span class="num">06 · Mælingin · 8 sek</span><h3>Tempo points</h3><p class="vo">“Progress tracking with Tempo points. Benedikt went from 187 to 475.”</p><p class="is">Beno í prófi og súlurnar vaxa ein af annarri: 187, 252, 408, 475. Engar reglur og engin formúla á skjánum.</p></div>
       </article>
 
     </div>
@@ -351,15 +380,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <div class="wrap">
     <div class="label"><span>06</span><span>Útlit og hljóð</span></div>
     <div class="look">
-      <div class="sw" style="background:#9aeb2c;color:#0a0e13"><b>Lime</b><span>#9AEB2C · vörumerkið</span></div>
-      <div class="sw" style="background:#161d27;border:1px solid rgba(255,255,255,.1)"><b>Navy</b><span>#161D27 · grunnur</span></div>
-      <div class="sw" style="background:#ff2d2d;color:#0a0e13"><b>Rauð keila</b><span>blikk</span></div>
-      <div class="sw" style="background:#25ff5c;color:#0a0e13"><b>Græn keila</b><span>blikk</span></div>
+      <div class="sw" style="background:#71decb;color:#050607"><b>Mint</b><span>#71DECB · TOTALTEMPO · staðfesta í Figma</span></div>
+      <div class="sw" style="background:#000;border:1px solid rgba(255,255,255,.14)"><b>Svart</b><span>#000000 · grunnur</span></div>
+      <div class="sw" style="background:#fff;color:#050607"><b>Hvítt</b><span>#FFFFFF · letur</span></div>
+      <div class="sw" style="background:#25ff5c;color:#050607"><b>Batta-ljós</b><span>græna ljósið á rebounderunum</span></div>
     </div>
     <div class="specs">
-      <div class="spec"><span class="slate">Letur · Mona Sans 900 Condensed</span><div class="big" style="margin-top:18px">Every<br>touch<br><span class="lime">counts.</span></div></div>
+      <div class="spec"><span class="slate">Letur · Archivo Black + Geist, eins og á totaltempo.com</span><div class="big" style="margin-top:18px">Every<br>touch<br><span class="lime">counts.</span></div></div>
       <div class="spec"><ul>
-        <li><span>Litir</span>Dökkt og mikil andstæða. Grasið djúpgrænt og ljósin glóa.</li>
+        <li><span>Litir</span>Svart og hvítt eins og vefurinn, myntugrænt TOTALTEMPO-ljós og græna ljósið á rebounderunum.</li>
+        <li><span>Framtíð</span>HUD-rammar í hornum, snertingateljari sem tikkar, gögn sem birtast eins og í leik. Hreint, svart og glóandi.</li>
         <li><span>Heimurinn</span>Alvöru klippur úr salnum blandaðar við 3D. Öll 3D-skotin í herberginu eru tekin úr sömu 3D-senu og 20SEK- og RANDOM-myndböndin. Ljós á rebounderunum, engar keilur í herberginu.</li>
         <li><span>Hljóð</span>Bolti í batta er trumban. Bassi á hverju keilublikki.</li>
         <li><span>Rödd</span>Amerísk rödd, hlý og örugg. Sagt „soccer“, „rebounder“, fet og stuttar setningar.</li>
@@ -371,14 +401,27 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="end" style="padding:0">
   <div class="graded"><img src="r/end.jpg" alt="Battar og keilur í myrkri"></div>
   <div class="copy"><div class="wrap">
-    <span class="slate">07 · Endir · 00:01:05</span>
-    <h2 style="margin-top:14px">totaltempo<i>.com</i></h2>
+    <span class="slate">07 · Endir · 00:00:38–00:00:45</span>
+    <img class="tt" src="r/tt-logo.png" alt="TOTALTEMPO"><h2>totaltempo<i>.com</i></h2>
     <p style="margin-top:14px;font-size:20px;color:var(--soft)">„A cleaner touch. Better passing. Higher tempo.“</p>
   </div></div>
 </section>
 
-<footer><div class="wrap"><span class="slate">TOTALTEMPO × BATTAR · Treatment 01 · 500+ Touches</span><span class="slate">GETA Media · 01.12.2026</span></div></footer>
+<footer><div class="wrap"><span class="slate">TOTALTEMPO · Treatment 01 · 500+ Touches · BATTAR rebounders</span><span class="slate">GETA Media · 01.12.2026</span></div></footer>
 
+<script>
+/* HUD touch counter: ticks up while the frame is on screen */
+(() => {
+  const els = document.querySelectorAll('[data-count]');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || e.target.dataset.run) return; e.target.dataset.run = 1;
+    const max = +e.target.dataset.count; let n = 0;
+    const tick = () => { n = Math.min(max, n + 7 + Math.floor(Math.random() * 6)); e.target.textContent = String(n).padStart(3, '0'); if (n < max) setTimeout(tick, 45); else setTimeout(() => { n = 0; tick(); }, 2400); };
+    tick();
+  }), { threshold: .4 });
+  els.forEach(el => io.observe(el));
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* Hero: five light cones on turf, modelled on the cones in the BATTAR hall, flashing red and green in a chase. */
@@ -449,7 +492,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   scene.add(new THREE.HemisphereLight('#8aa0b8', '#0d1a0c', .28));
   const key = new THREE.DirectionalLight('#dfe8ff', .75); key.position.set(-5, 9, 6); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); scene.add(key);
-  const rimL = new THREE.DirectionalLight('#9aeb2c', .35); rimL.position.set(4, 3, -8); scene.add(rimL);
+  const rimL = new THREE.DirectionalLight('#71decb', .35); rimL.position.set(4, 3, -8); scene.add(rimL);
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() {
