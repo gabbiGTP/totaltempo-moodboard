@@ -9,25 +9,25 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&family=Inter:wght@300..800&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Film treatment for "400 Touches". Single committed dark, cinematic look in the Total Tempo palette.
    Layout: 3D hero of chasing light cones, a four-line statement, a graded film strip, the three rules,
    the film scene by scene in 16:9 frames, look and sound, and a full-bleed end card. */
 :root {
   color-scheme: dark;
-  --ink: #050607;
-  --navy: #101214;
-  --card: #0e1012;
+  --ink: #0b1017;
+  --navy: #151d26;
+  --card: #121a23;
   --line: rgba(255,255,255,.10);
   --fg: #ffffff;
   --soft: #c9d0d9;
   --muted: #7f8a98;
-  --lime: #71decb; /* TOTALTEMPO mint, sampled from the cone light on totaltempo.com; confirm against the Figma DS */
+  --lime: #9beb2d; /* TOTALTEMPO DS (Figma "01 Total Tempo — Brand"): Brand primary */
   --red: #ff2d2d;
   --green: #25ff5c;
-  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
-  --head: "Archivo Black", "Arial Black", sans-serif;
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --head: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; }
@@ -206,8 +206,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .cone-flip img.g, .cone-flip .halo, .flip img, .frame .rec { animation: none; }
 }
 
-/* ---------- TOTALTEMPO type (as on totaltempo.com): Archivo Black headlines ---------- */
-h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .statement li { font-family: var(--head); font-weight: 400; font-stretch: normal; letter-spacing: -.02em; }
+/* ---------- TOTALTEMPO DS type: Mona Sans Semibold Wide headlines, Inter body ---------- */
+h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .statement li { font-family: var(--head); font-weight: 600; font-stretch: 125%; letter-spacing: -.02em; }
 .hero h1 { font-size: clamp(44px, 10.5vw, 168px); line-height: .9; }
 .frame .ost { font-size: clamp(22px, 3.2vw, 48px); line-height: .92; }
 .statement li { font-size: clamp(28px, 4.1vw, 60px); line-height: 1.02; }
@@ -229,7 +229,7 @@ h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .state
     linear-gradient(var(--lime), var(--lime)) bottom left / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) bottom left / 1.5px 18px no-repeat,
     linear-gradient(var(--lime), var(--lime)) bottom right / 18px 1.5px no-repeat, linear-gradient(var(--lime), var(--lime)) bottom right / 1.5px 18px no-repeat; opacity: .85; }
 .frame.hud::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .5;
-  background: repeating-linear-gradient(180deg, rgba(113,222,203,.05) 0 1px, transparent 1px 4px); }
+  background: repeating-linear-gradient(180deg, rgba(155,235,45,.05) 0 1px, transparent 1px 4px); }
 .frame .readout { position: absolute; z-index: 3; right: 5%; bottom: 9%; font: 500 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.75); }
 .frame .readout b { display: block; font: 500 clamp(26px, 3vw, 46px)/1 var(--mono); color: var(--lime); letter-spacing: .04em; margin-top: 4px; }
 .frame .ask { position: absolute; z-index: 3; left: 3%; top: 5%; font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #ffd34d; padding: 3px 7px; }
@@ -259,7 +259,7 @@ h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .state
       <div><b>45 sekúndur</b>Myndin er stytt úr 75 í 45 sekúndur, sex senur og endir.</div>
       <div><b>Kjarninn</b>Alltaf tilbúinn, skannar, tekur hratt á móti og skilar hratt. Muscle memory í senu 05.</div>
       <div><b>Skönnunin</b>Eigin sena: hægt á þegar hann lítur upp, hringur á höfuðið og lína að græna ljósinu.</div>
-      <div><b>TOTALTEMPO fremst</b>TOTALTEMPO-logo, letur og litir eins og á totaltempo.com. BATTAR sést áfram á rebounderunum.</div>
+      <div><b>TOTALTEMPO fremst</b>TOTALTEMPO-logo, litir og letur úr TOTALTEMPO brand-skjalinu. BATTAR sést áfram á rebounderunum.</div>
       <div><b>Tempo points</b>Progress tracking with Tempo points, ritað eins og í 20SEK og RANDOM (POINTS). Engin formúla.</div>
       <div><b>Minna útskýrt</b>Ekkert Iceland, engin „battinn sendir til baka“, engar æfingar eða uppsetningar.</div>
     </div>
@@ -380,15 +380,15 @@ h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .state
   <div class="wrap">
     <div class="label"><span>06</span><span>Útlit og hljóð</span></div>
     <div class="look">
-      <div class="sw" style="background:#71decb;color:#050607"><b>Mint</b><span>#71DECB · TOTALTEMPO · staðfesta í Figma</span></div>
-      <div class="sw" style="background:#000;border:1px solid rgba(255,255,255,.14)"><b>Svart</b><span>#000000 · grunnur</span></div>
-      <div class="sw" style="background:#fff;color:#050607"><b>Hvítt</b><span>#FFFFFF · letur</span></div>
-      <div class="sw" style="background:#25ff5c;color:#050607"><b>Batta-ljós</b><span>græna ljósið á rebounderunum</span></div>
+      <div class="sw" style="background:#9beb2d;color:#151d26"><b>Brand primary</b><span>#9BEB2D · TOTALTEMPO DS</span></div>
+      <div class="sw" style="background:#151d26;border:1px solid rgba(255,255,255,.14)"><b>Brand secondary</b><span>#151D26 · grunnur</span></div>
+      <div class="sw" style="background:#fff;color:#151d26"><b>Hvítt</b><span>#FFFFFF · letur</span></div>
+      <div class="sw" style="background:#25ff5c;color:#151d26"><b>Batta-ljós</b><span>græna ljósið á rebounderunum</span></div>
     </div>
     <div class="specs">
-      <div class="spec"><span class="slate">Letur · Archivo Black + Geist, eins og á totaltempo.com</span><div class="big" style="margin-top:18px">Every<br>touch<br><span class="lime">counts.</span></div></div>
+      <div class="spec"><span class="slate">Letur · Mona Sans Semibold Wide + Inter · TOTALTEMPO DS</span><div class="big" style="margin-top:18px">Every<br>touch<br><span class="lime">counts.</span></div></div>
       <div class="spec"><ul>
-        <li><span>Litir</span>Svart og hvítt eins og vefurinn, myntugrænt TOTALTEMPO-ljós og græna ljósið á rebounderunum.</li>
+        <li><span>Litir</span>Brand primary #9BEB2D og brand secondary #151D26 úr TOTALTEMPO DS, hvítt letur og græna ljósið á rebounderunum.</li>
         <li><span>Framtíð</span>HUD-rammar í hornum, snertingateljari sem tikkar, gögn sem birtast eins og í leik. Hreint, svart og glóandi.</li>
         <li><span>Heimurinn</span>Alvöru klippur úr salnum blandaðar við 3D. Öll 3D-skotin í herberginu eru tekin úr sömu 3D-senu og 20SEK- og RANDOM-myndböndin. Ljós á rebounderunum, engar keilur í herberginu.</li>
         <li><span>Hljóð</span>Bolti í batta er trumban. Bassi á hverju keilublikki.</li>
@@ -492,7 +492,7 @@ h1, h2, h3, .frame .ost, .clear .big, .spec .big, .score .eq, .score .tp, .state
   scene.add(new THREE.HemisphereLight('#8aa0b8', '#0d1a0c', .28));
   const key = new THREE.DirectionalLight('#dfe8ff', .75); key.position.set(-5, 9, 6); key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 }); scene.add(key);
-  const rimL = new THREE.DirectionalLight('#71decb', .35); rimL.position.set(4, 3, -8); scene.add(rimL);
+  const rimL = new THREE.DirectionalLight('#9beb2d', .35); rimL.position.set(4, 3, -8); scene.add(rimL);
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size() {
