@@ -138,6 +138,20 @@ section { padding-block: clamp(72px, 10vw, 140px); }
 .score .prog { margin-top: 20px; display: flex; justify-content: center; gap: 10px; align-items: flex-end; height: 70px; }
 .score .prog div { width: 46px; background: #2a3644; display: flex; justify-content: center; padding-top: 4px; font: 700 11px var(--mono); }
 .score .prog div:last-child { background: var(--lime); color: var(--ink); }
+.score .tp { font-weight: 900; font-stretch: 75%; text-transform: uppercase; font-size: clamp(30px, 4vw, 60px); line-height: .9; }
+.score .tp i { font-style: normal; color: var(--lime); }
+/* scan moment: ring on the head, sight line to the lit rebounder */
+.scanfx { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.scanfx .ring { fill: none; stroke: var(--lime); stroke-width: .5; animation: ping 1.6s ease-out infinite; transform-origin: 10% 24%; transform-box: view-box; }
+.scanfx .sight { fill: none; stroke: var(--lime); stroke-width: .35; stroke-dasharray: 1.6 1.2; animation: dash 1.2s linear infinite; }
+@keyframes ping { 0% { opacity: 1; } 70% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes dash { to { stroke-dashoffset: -5.6; } }
+.frame .flag { position: absolute; z-index: 3; left: 3%; top: 39%; font: 500 11px var(--mono); letter-spacing: .14em; color: var(--ink); background: var(--lime); padding: 3px 7px; }
+/* changes since Vésteinn's notes */
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.notes div { background: var(--card); padding: 20px 22px; font-size: 15px; color: var(--soft); }
+.notes b { display: block; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lime); margin-bottom: 8px; }
+@media (max-width: 960px) { .notes { grid-template-columns: minmax(0, 1fr); } }
 
 
 /* ---------- real clips ---------- */
@@ -192,8 +206,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 }
 </style>
 
-</head>
-<body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hero" id="hero">
@@ -211,17 +223,31 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </div></div>
 </header>
 
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="label"><span>Nýtt</span><span>Lagað eftir athugasemdum Vésteins · 1. des</span></div>
+    <div class="notes">
+      <div><b>„Ljósin blikka á slaginu“</b>Átti við að við klippum í takt við tónlistina. Nú stendur það berum orðum.</div>
+      <div><b>Skönnunin</b>Ný sena 04: hægt á þegar hann lítur upp, hringur á höfuðið og lína að græna ljósinu.</div>
+      <div><b>Iceland</b>Tekið út alls staðar. „Battinn sendir til baka“ er líka farið.</div>
+      <div><b>Leikmaðurinn sem teygir sig</b>Klippan er tekin út úr moodboardinu og myndinni.</div>
+      <div><b>Then you test it</b>Í staðinn kemur „Progress tracking with Tempo points“, stutt og án útskýringa.</div>
+      <div><b>Minna útskýrt</b>Æfingarnar, uppsetningin og formúlan eru farnar. Við sýnum hvað við gerum, ekki hvernig.</div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="label"><span>01</span><span>Hugmyndin</span></div>
     <div class="statement">
       <ol>
         <li>Stuttar lotur. Gæðasnertingar.</li>
-        <li class="on">Rebounderinn <em>sendir boltann til baka.</em></li>
         <li class="on">500–600 snertingar. 45 mínútur.</li>
-        <li class="on">Svo <em>mælum við það.</em></li>
+        <li class="on">Skannar á <em>sekúndubroti.</em></li>
+        <li class="on">Framfarir mældar með <em>Tempo points.</em></li>
       </ol>
-      <aside><b>Í einni setningu</b>Við sýnum Bandaríkjamönnum hvernig BATTAR virkar: fyrst æfingarnar í battareitnum, svo prófin tvö í Battar-herberginu og loks TEMPO SCORE sem sýnir framfarirnar.<br><br><b>Hvaðan talan kemur</b>Vésteinn (30. nóv): æfingin er 45 mínútur, um 22–23 mínútur á hvoru svæði, tvö svæði. Það gefur líklega 500–600 snertingar á æfingu, eftir getu leikmannsins.</aside>
+      <aside><b>Í einni setningu</b>Við sýnum <i>hvað</i> TOTALTEMPO gerir, ekki <i>hvernig</i>: fjöldi snertinga, hraði, skönnun og framfarir sem sjást í tölum. Æfingarnar sjálfar eru ekki útskýrðar, svo enginn getur leikið þær eftir.<br><br><b>Hvaðan talan kemur</b>Vésteinn (30. nóv): æfingin er 45 mínútur og gefur líklega 500–600 snertingar, eftir getu leikmannsins.</aside>
     </div>
   </div>
 </section>
@@ -234,7 +260,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="strip" tabindex="0" aria-label="Myndir úr 3D-heiminum">
       <figure><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><figcaption><span>A001</span><span>Lágt og nálægt</span></figcaption></figure>
       <figure><div class="graded"><img src="r/macro_ball.jpg" alt="Boltinn á rauða punktinum"></div><figcaption><span>A002</span><span>Boltinn</span></figcaption></figure>
-      <figure><div class="graded"><img src="r/reitur.jpg" alt="Battareiturinn ofan frá"></div><figcaption><span>A003</span><span>Battareiturinn</span></figcaption></figure>
+      <figure><div class="graded"><img src="r/random.jpg" alt="Bolti á leið í upplýstan batta"></div><figcaption><span>A003</span><span>Græna ljósið</span></figcaption></figure>
       <figure><div class="graded"><img src="r/macro_led.jpg" alt="Batti með grænu ljósi"></div><figcaption><span>A004</span><span>Ljósaramminn</span></figcaption></figure>
       <figure><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><figcaption><span>A005</span><span>Battar-herbergið</span></figcaption></figure>
       <figure><div class="graded"><img src="r/end.jpg" alt="Battar og keilur í myrkri"></div><figcaption><span>A006</span><span>Heimurinn</span></figcaption></figure>
@@ -247,9 +273,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="label"><span>03</span><span>Alvöru klippur</span></div>
     <p style="color:var(--soft);max-width:62ch;margin:-12px 0 32px">Úr efninu sem við eigum nú þegar. Í myndinni blöndum við alvöru klippum og 3D: 3D útskýrir og alvöru klippan sýnir að þetta er raunverulegt.</p>
     <div class="clips">
-      <figure class="clip tall"><div class="box"><video src="v/random.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Batti lýsist grænn og leikmaðurinn finnur hann.<b>RANDOM</b></figcaption></figure>
-      <figure class="clip tall"><div class="box"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Beno í 20 sekúndna prófinu.<b>20SEK</b></figcaption></figure>
-      <figure class="clip tall"><div class="box"><video src="v/aefing.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Battarnir í notkun á æfingu.<b>Æfing</b></figcaption></figure>
+      <figure class="clip tall"><div class="box"><video src="v/random.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Skannar á sekúndubroti og finnur græna ljósið. Þennan drögum við fram.<b>Skönnun</b></figcaption></figure>
+      <figure class="clip tall"><div class="box"><video src="v/scan.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Sama klippa: hægt á þegar hann lítur upp.<b>Hæging</b></figcaption></figure>
+      <figure class="clip tall"><div class="box"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Beno í prófi. Gefur Tempo points.<b>Mæling</b></figcaption></figure>
       <figure class="clip wide"><div class="box"><video src="v/keila.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Alvöru ljósakeilan í salnum.<b>Keilan</b></figcaption></figure>
       <figure class="clip wide"><div class="box"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Lágt skot við grasið, fætur og bolti.<b>Lágt skot</b></figcaption></figure>
       <figure class="clip wide"><div class="box"><video src="v/salur.mp4" muted autoplay loop playsinline preload="metadata"></video></div><figcaption>Salurinn hjá BATTAR.<b>Salurinn</b></figcaption></figure>
@@ -267,14 +293,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <img class="g" src="r/macro_cone_green.jpg" alt="Ljósakeila, græn">
           <span class="halo"></span>
         </div>
-        <div class="copy"><span class="n">Regla 01</span><h3>Blikk.</h3><p>Ljósin blikka á slaginu: græna ljósið á rebounderunum í æfingunum, keilurnar í opnun og lokum. Hvert blikk er klipp.</p></div>
+        <div class="copy"><span class="n">Regla 01</span><h3>Blikk.</h3><p>Klippt í takt við tónlistina. Í hvert sinn sem græna ljósið kviknar á rebounder, eða keila blikkar í byrjun og enda, skiptum við um mynd.</p></div>
       </article>
       <article class="rule">
         <div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í batta"></div>
         <div class="copy"><span class="n">Regla 02</span><h3>Hraði.</h3><p>Aldrei kyrrt. Boltinn er alltaf á ferð og myndavélin fylgir honum, lágt við grasið.</p></div>
       </article>
       <article class="rule">
-        <div class="clear"><div class="big">One touch.<br>Step back.<br><i>Open up.</i></div></div>
+        <div class="clear"><div class="big">Short sessions.<br>Quality touches.<br><i>Tempo points.</i></div></div>
         <div class="copy"><span class="n">Regla 03</span><h3>Skýrt.</h3><p>Ein stutt setning á skjánum í einu. Skilst án hljóðs, í símanum.</p></div>
       </article>
     </div>
@@ -289,42 +315,32 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
       <article class="shot">
         <div class="frame"><div class="graded"><img src="r/hook.jpg" alt="Bolti rúllar að batta"></div><div class="real wide"><video src="v/lagt.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:00</span><div class="ost" style="bottom:12%">500+ touches.<br><i>45 minutes.</i></div><span class="fine">*Depending on the player</span></div>
-        <div class="info"><span class="num">01 · Krókurinn</span><h3>Talan</h3><p class="vo">“This is how players in Iceland get 500 to 600 touches in one 45-minute session.”</p><p class="is">Boltinn rúllar lágt við grasið að rebounderunum. Ljósin blikka á hverju slagi. Lítill fyrirvari á skjánum: <i>depending on the player</i>.</p><p class="snd"><b>Hljóð</b> · bolti í batta + bassi á hverju blikki</p></div>
+        <div class="info"><span class="num">01 · Krókurinn</span><h3>Talan</h3><p class="vo">“500 to 600 touches. In one 45-minute session.”</p><p class="is">Boltinn rúllar lágt við grasið að rebounderunum. Klippt í takt við tónlistina. Lítill fyrirvari á skjánum: <i>depending on the player</i>.</p><p class="snd"><b>Hljóð</b> · bolti í batta + bassi á taktinum</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í rebounder"></div><span class="tc">00:00:05</span><div class="ost">Short sessions.<br><i>Quality touches.</i></div></div>
+        <div class="frame"><div class="graded"><img src="r/fast.jpg" alt="Bolti á leið í rebounder"></div><span class="tc">00:00:08</span><div class="ost">Short sessions.<br><i>Quality touches.</i></div></div>
         <div class="info"><span class="num">02 · Fyrir hverja</span><h3>Stuttar lotur</h3><p class="vo">“Short work periods mean top-quality touches. The perfect extra session for busy players.”</p><p class="is">Stuttar vinnulotur tryggja gæðasnertingar. Fullkomin aukaæfing fyrir upptekna leikmenn sem vilja hreinni snertingu, betri sendingar og hærra tempó.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/board.jpg" alt="Bolti í batta og til baka"></div><span class="tc">00:00:12</span><div class="ost">The rebounder<br><i>passes back.</i></div></div>
-        <div class="info"><span class="num">03 · Battinn</span><h3>BATTAR</h3><p class="vo">“Custom-built rebounders from Iceland. Pass it in, and it comes right back.”</p><p class="is">Boltinn fer í rebounderinn og strax til baka. Línan sýnir leiðina.</p></div>
+        <div class="frame"><div class="graded"><img src="r/macro_led.jpg" alt="Rebounder með grænu ljósi"></div><span class="tc">00:00:16</span><div class="ost">Custom-built<br><i>rebounders.</i></div></div>
+        <div class="info"><span class="num">03 · Búnaðurinn</span><h3>Rebounderarnir</h3><p class="vo">“Custom-built rebounders. Made for a cleaner touch.”</p><p class="is">Nærmynd af rebounder þegar græna ljósið kviknar. Við sýnum búnaðinn en ekki hvernig hann er notaður.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/reitur.jpg" alt="Battareiturinn ofan frá"></div><div class="real tall"><video src="v/aefing.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:20</span><div class="ost">4 rebounders.<br><i>3 players.</i></div></div>
-        <div class="info"><span class="num">04 · Æfingarnar</span><h3>Battareiturinn</h3><p class="vo">“Eight drills. One player works in the middle, two feed the ball. Then they rotate.”</p><p class="is">Fjórir battar 2,5 m frá miðju. A er í miðjunni og B og C senda á hann. A sendir viðstöðulaust í batta, bakkar, opnar líkamann og skilar boltanum. Úr handbókinni.</p></div>
+        <div class="frame"><div class="graded"><img src="r/scan.jpg" alt="Leikmaður lítur upp að upplýstum rebounder"></div><svg class="scanfx" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true"><circle class="ring" cx="10" cy="13.4" r="5.2"/><path class="sight" d="M14.6 15.4 Q55 20 91.5 36.5"/><circle class="ring" cx="92.6" cy="38.6" r="3.6"/></svg><div class="real wide" style="top:auto;bottom:5%;right:auto;left:38%;width:26%"><video src="v/scan.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU · HÆGT</span></div><span class="rec"></span><span class="tc">00:00:25</span><span class="flag">SCAN</span><div class="ost" style="bottom:auto;top:14%;left:auto;right:6%;text-align:right">Scan.<br><i>Split second.</i></div></div>
+        <div class="info"><span class="num">04 · Skönnunin</span><h3>Sekúndubrot</h3><p class="vo">“Head up. Scan. Find the green light in a split second.”</p><p class="is">Leikmaðurinn úr RANDOM-klippunni. Um leið og hann lítur upp hægjum við á myndinni, setjum hring á höfuðið og línu að græna ljósinu. Svo fer allt aftur á fullan hraða þegar hann sendir.</p><p class="snd"><b>Hljóð</b> · hljóðið dettur út í hæginguna, svo smellur í batta</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><span class="tc">00:00:32</span><div class="ost">Then<br><i>test it.</i></div></div>
-        <div class="info"><span class="num">05 · Prófin</span><h3>Battar-herbergið</h3><p class="vo">“Then you test it. Six rebounders. One player. One red spot.”</p><p class="is">Battar-herbergið eins og í 20SEK- og RANDOM-myndböndunum: 4, 1 og 2 við bílskúrshurðina, 3 við gluggavegginn og 5 og 6 fremst. Rauður punktur er leikmaðurinn, blár er þjálfarinn. Ljósaramminn á rebounderunum lýsist grænn. Hér eru prófin tvö tekin.</p></div>
+        <div class="frame"><div class="graded"><img src="r/square.jpg" alt="Battar-herbergið ofan frá"></div><div class="real tall"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="tc">00:00:42</span><div class="ost">Progress<br><i>tracking.</i></div></div>
+        <div class="info"><span class="num">05 · Mælingin</span><h3>Framfarir</h3><p class="vo">“Every player is tested. Every session is tracked.”</p><p class="is">Beno í prófi í Battar-herberginu. Engar reglur á skjánum, aðeins að frammistaðan er mæld.</p></div>
       </article>
 
       <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/sek20.jpg" alt="Tveir battar, til skiptis"></div><div class="real tall"><video src="v/sek20.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="tc">00:00:42</span><span class="timer">0:20</span><div class="ost">20 seconds.<br><i>Left. Right.</i></div></div>
-        <div class="info"><span class="num">06 · Próf eitt</span><h3>20SEK</h3><p class="vo">“Twenty seconds. Left, right. Every good pass counts.”</p><p class="is">Leikmaðurinn stendur á rauða punktinum og sendir til skiptis á tvo batta. Klukkan telur niður.</p></div>
-      </article>
-
-      <article class="shot">
-        <div class="frame"><div class="graded"><img src="r/random.jpg" alt="Bolti á leið í upplýstan batta"></div><div class="real tall"><video src="v/random.mp4" muted autoplay loop playsinline preload="metadata"></video><span>ALVÖRU</span></div><span class="rec"></span><span class="tc">00:00:50</span><div class="ost">Find the<br><i>green light.</i></div></div>
-        <div class="info"><span class="num">07 · Próf tvö</span><h3>RANDOM</h3><p class="vo">“A rebounder lights up. Hit it, and the next one lights up.”</p><p class="is">Ljósaramminn á einum rebounder verður grænn. Um leið og boltinn hittir kviknar á þeim næsta.</p></div>
-      </article>
-
-      <article class="shot">
-        <div class="frame"><div class="plate"><div class="score"><div class="eq">27 × 19 = <i>513</i></div><div class="lbl">20SEK × Random = Tempo Score</div><div class="prog" aria-label="Benedikt: 187, 252, 408, 475"><div style="height:39%">187</div><div style="height:53%">252</div><div style="height:86%">408</div><div style="height:100%">475</div></div></div></div><span class="tc">00:00:58</span></div>
-        <div class="info"><span class="num">08 · Skorið</span><h3>TEMPO SCORE</h3><p class="vo">“Multiply the two. That’s your Tempo Score. Benedikt went from 187 to 475.”</p><p class="is">Tvö próf verða ein tala. Dæmi: 27 × 19 = 513. Svo framfarir Benos á fjórum æfingum: 187, 252, 408 og 475.</p></div>
+        <div class="frame"><div class="plate"><div class="score"><div class="tp">Tempo<br><i>points.</i></div><div class="prog" aria-label="Benedikt: 187, 252, 408, 475"><div style="height:39%">187</div><div style="height:53%">252</div><div style="height:86%">408</div><div style="height:100%">475</div></div><div class="lbl">Benedikt · 4 mælingar</div></div></div><span class="tc">00:00:54</span></div>
+        <div class="info"><span class="num">06 · Skorið</span><h3>Tempo points</h3><p class="vo">“Progress tracking with Tempo points. Benedikt went from 187 to 475.”</p><p class="is">Súlurnar vaxa ein af annarri: 187, 252, 408, 475. Engin formúla á skjánum.</p></div>
       </article>
 
     </div>
@@ -355,13 +371,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 <section class="end" style="padding:0">
   <div class="graded"><img src="r/end.jpg" alt="Battar og keilur í myrkri"></div>
   <div class="copy"><div class="wrap">
-    <span class="slate">09 · Endir · 00:01:12</span>
+    <span class="slate">07 · Endir · 00:01:05</span>
     <h2 style="margin-top:14px">totaltempo<i>.com</i></h2>
     <p style="margin-top:14px;font-size:20px;color:var(--soft)">„A cleaner touch. Better passing. Higher tempo.“</p>
   </div></div>
 </section>
 
-<footer><div class="wrap"><span class="slate">TOTALTEMPO × BATTAR · Treatment 01 · 500+ Touches</span><span class="slate">GETA Media · 30.11.2026</span></div></footer>
+<footer><div class="wrap"><span class="slate">TOTALTEMPO × BATTAR · Treatment 01 · 500+ Touches</span><span class="slate">GETA Media · 01.12.2026</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -466,6 +482,3 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   requestAnimationFrame(frame);
 })();
 </script>
-
-</body>
-</html>
